@@ -31,6 +31,12 @@ On the **CAMUS test set**, the segmentation model reaches a Dice of 0.93 and an 
 
 For the video model, 70 % of videos have an error below 5 points. Averaging the two models (4.8 points) does not beat the video model alone. The segmentation model is kept because its contours can be checked visually by a clinician.
 
+## Example
+
+A CAMUS test patient with a severely reduced ejection fraction (expert reference: about 7 to 12 %). EchoSight measures 13 % and raises an alert. The clip is only half a heartbeat long, so the video estimate (21 %) is shown as indicative only.
+
+![EchoSight result for a patient with reduced ejection fraction](docs/result_example.png)
+
 ## How it works
 
 ### Two models
