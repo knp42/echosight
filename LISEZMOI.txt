@@ -1,0 +1,30 @@
+CoeurScan v6 relié à Orthanc
+============================
+
+1. UNE SEULE FOIS
+   - Copiez les 5 fichiers unet_echo_v6_pli0.onnx ... unet_echo_v6_pli4.onnx
+     (sortie Kaggle de la v6c) dans le dossier « modeles ».
+   - Double-cliquez sur INSTALLER_une_seule_fois.bat.
+
+2. À CHAQUE UTILISATION
+   - Vérifiez qu'Orthanc tourne (http://localhost:8042).
+   - Double-cliquez sur LANCER_CoeurScan.bat : une fenêtre noire s'ouvre (laissez-la ouverte)
+     et CoeurScan s'ouvre dans le navigateur sur http://localhost:8050.
+
+CE QUE ÇA FAIT
+   - Dans CoeurScan : carte « Patients dans Orthanc » -> « Ouvrir et analyser »,
+     puis « Ranger le résultat dans Orthanc ».
+   - Tout seul : chaque nouvelle échographie arrivée dans Orthanc (vues 4 cavités ED et ES
+     reconnues) est analysée ; le résultat apparaît dans l'examen du patient
+     (série « CoeurScan IA - FEVG xx % ») avec l'étiquette « coeurscan_fait ».
+
+RÉGLAGES (facultatif) : créer un fichier reglages.json, par exemple
+   {"orthanc": "http://localhost:8042", "utilisateur": "", "mot_de_passe": "", "port": 8050,
+    "analyse_automatique": true, "analyser_les_examens_deja_presents": true}
+
+Outil de recherche et d'apprentissage, pas un dispositif médical.
+Modèles v6 entraînés en partie sur EchoNet-Dynamic (licence de recherche non commerciale).
+
+ICONE SUR LE BUREAU (logo LOUPITA Tech)
+  Double-cliquez une fois sur CREER_ICONE_BUREAU.bat : CoeurScan s ouvre ensuite
+  dans sa propre fenetre, sans barre d adresse, avec le logo comme icone.

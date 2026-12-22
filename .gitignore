@@ -1,0 +1,21 @@
+# Patient data and datasets: never commit
+*.dcm
+*.nii
+*.nii.gz
+*.avi
+*.mp4
+*.zip
+FileList.csv
+VolumeTracings.csv
+
+# Trained weights (too large for GitHub, and the video model is research-only)
+*.onnx
+*.pt
+*.pth
+
+# Local files
+journal_connecteur.txt*
+diagnostic.txt
+reglages.json
+__pycache__/
+.ipynb_checkpoints/

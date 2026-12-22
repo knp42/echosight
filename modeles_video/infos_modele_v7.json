@@ -1,0 +1,29 @@
+{
+ "version": "v7",
+ "modele": "R(2+1)D-18 (Kinetics-400) affiné sur EchoNet-Dynamic TRAIN",
+ "frames": 32,
+ "periode": 2,
+ "pas_test": 16,
+ "moyenne_pixels": [
+  32.101470947265625,
+  32.3386344909668,
+  32.7223014831543
+ ],
+ "ecart_type_pixels": [
+  47.61997985839844,
+  47.66657257080078,
+  47.96637725830078
+ ],
+ "etalonnage": {
+  "pente": 1.0,
+  "origine": 0.0
+ },
+ "seuil_alerte": 46.0,
+ "test_echonet": {
+  "erreur_moy": 4.11,
+  "r": 0.901,
+  "auc": 0.981,
+  "sensibilite": 0.881,
+  "specificite": 0.962
+ }
+}

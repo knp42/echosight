@@ -1,0 +1,2 @@
+Copiez ici echo_fevg_video_v7.onnx (119 Mo), téléchargé depuis la sortie Kaggle du notebook v7 (notebook07c271de9c).
+Ce modèle lit le film 4 cavités et donne directement la FEVG. Sans lui, CoeurScan utilise seulement les contours v6.

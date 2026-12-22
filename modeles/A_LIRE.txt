@@ -1,0 +1,1 @@
+Copiez ici les 5 fichiers unet_echo_v6_pli0.onnx à unet_echo_v6_pli4.onnx (et si vous voulez infos_modele_echo_v6.json), téléchargés depuis la sortie Kaggle de la v6c.
