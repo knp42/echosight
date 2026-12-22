@@ -166,9 +166,10 @@ def preparer_film(film, fps):
     """Comme EchoNet : cadre serré sur le cône, 112 × 112, 3 canaux, environ 50 images/s.
     Un film court (CAMUS : seulement du cœur plein au cœur contracté) est complété en aller-retour."""
     from PIL import Image
-    m = film.max(0) > 10
-    ys, xs = np.nonzero(m)
-    if len(ys): film = film[:, ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    if film.shape[1:] != (112, 112):          # un film déjà au format EchoNet (112 × 112) est gardé tel quel
+        m = film.max(0) > 10
+        ys, xs = np.nonzero(m)
+        if len(ys): film = film[:, ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     petit = np.stack([np.asarray(Image.fromarray(f).resize((112, 112), Image.BILINEAR)) for f in film])
     if fps and abs(fps - 50) > 3:   # rééchantillonnage à 50 images/s
         idx = np.round(np.arange(0, len(petit), fps / 50.0)).astype(int); petit = petit[idx[idx < len(petit)]]
@@ -177,7 +178,8 @@ def preparer_film(film, fps):
     aller_retour = seq + seq[-2:0:-1] if len(seq) > 2 else seq
     idx = []
     while len(idx) < besoin: idx += aller_retour
-    return petit[np.array(idx)], len(petit) < besoin
+    un_morceau = (INFOS_V7["frames"] - 1) * INFOS_V7["periode"] + 1      # 63 images ≈ un battement
+    return petit[np.array(idx)], len(petit) < un_morceau
 
 
 def fevg_video(film, fps):
@@ -363,7 +365,8 @@ def video_fiable(r):
 
 def principale(r):
     """La FEVG mise en avant : celle du film (v7) quand le film est assez long, sinon celle des contours (v6)."""
-    if video_fiable(r): return r["fevg_video"], r["alerte_video"]
+    if video_fiable(r) or ("fevg_video" in r and not np.isfinite(r.get("fevg", float("nan")))):
+        return r["fevg_video"], r["alerte_video"]
     return r["fevg"], r["alerte"]
 
 

@@ -79,6 +79,8 @@ The connector can be installed as a Windows service (`INSTALLER_SERVICE.bat`): i
 | `*.bat`, `*.ps1` | Windows installation, service, diagnostic and desktop-icon scripts |
 | `notebooks/01_segmentation_v6c_CAMUS_EchoNet.ipynb` | Training and evaluation of the segmentation ensemble (Kaggle, GPU) |
 | `notebooks/02_video_v7_EchoNet.ipynb` | Training and evaluation of the video model (Kaggle, GPU) |
+| `notebooks/03_EchoNet_to_DICOM_for_testing.ipynb` | Converts EchoNet-Dynamic TEST videos to DICOM studies, to test the full PACS pipeline (outputs stay private) |
+| `comparer_echonet.py`, `COMPARER_ECHONET.bat` | Compares EchoSight results stored in Orthanc with the Stanford reference LVEF |
 | `tools/camus_vers_dicom.py` | Converts CAMUS NIfTI files to DICOM, to test the PACS pipeline |
 | `modeles/`, `modeles_video/` | Where the ONNX weights go (not included, see below) |
 
